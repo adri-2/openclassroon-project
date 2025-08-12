@@ -1,0 +1,17 @@
+{% load django_browser_reload %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FotoBlog |{% block title %} {% endblock title %}</title>
+  </head>
+  <body>
+    <h1>Fotoblog</h1>
+     {% if user.is_authenticated %}
+            <p>Vous êtes connecté en tant que {{ request.user }}. <a href="{% url 'logout' %}">Se déconnecter</a></p>
+        {% endif %}
+    {% block content %} 
+    {% endblock content %}
+  </body>
+</html>
